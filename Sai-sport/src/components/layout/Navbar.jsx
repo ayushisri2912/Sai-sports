@@ -4,8 +4,14 @@ import { ChevronDown, Menu, X } from "lucide-react";
 
 import { navigation } from "../../data/navigation";
 
-const GLASS_STYLE = {
-  backgroundColor: "rgba(255, 255, 255, 0.35)",
+const INITIAL_NAV_STYLE = {
+  backgroundColor: "#FFFFFF",
+  backdropFilter: "none",
+  WebkitBackdropFilter: "none",
+};
+
+const SCROLLED_NAV_STYLE = {
+  backgroundColor: "rgba(255, 255, 255, 0.60)",
   backdropFilter: "blur(16px) saturate(150%)",
   WebkitBackdropFilter: "blur(16px) saturate(150%)",
 };
@@ -17,12 +23,26 @@ const MOBILE_DRAWER_GLASS_STYLE = {
 };
 
 const Navbar = () => {
+  const [isScrolled, setIsScrolled] = useState(() =>
+    typeof window !== "undefined" ? window.scrollY > 30 : false
+  );
   const [aboutOpen, setAboutOpen] = useState(false);
   const [mobileMenu, setMobileMenu] = useState(false);
   const [mobileAboutOpen, setMobileAboutOpen] = useState(false);
 
   const dropdownRef = useRef(null);
   const dropdownLinksRef = useRef([]);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrolled = window.scrollY > 30;
+      setIsScrolled((prev) => (prev !== scrolled ? scrolled : prev));
+    };
+
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   useEffect(() => {
     const handleEscape = (event) => {
@@ -77,8 +97,8 @@ const Navbar = () => {
 
   return (
     <header
-      style={GLASS_STYLE}
-      className="fixed top-0 left-0 right-0 z-50 w-full"
+      style={isScrolled ? SCROLLED_NAV_STYLE : INITIAL_NAV_STYLE}
+      className="fixed top-0 left-0 right-0 z-50 w-full transition-[background-color,backdrop-filter,-webkit-backdrop-filter] duration-400 ease-out motion-reduce:transition-none"
     >
       <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 h-[85px] flex items-center justify-between gap-6 bg-transparent">
         {/* Left Brand Logo */}
@@ -124,7 +144,7 @@ const Navbar = () => {
                         `relative group py-2 text-[15px] font-semibold whitespace-nowrap transition-colors duration-200 ${
                           isActive || aboutOpen
                             ? "text-[#38834B]"
-                            : "text-[#10243B] hover:text-[#38834B]"
+                            : "text-[#102638] hover:text-[#38834B]"
                         }`
                       }
                     >
@@ -160,7 +180,7 @@ const Navbar = () => {
                       className={`p-1 transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#38834B] ${
                         aboutOpen
                           ? "text-[#38834B]"
-                          : "text-[#10243B] hover:text-[#38834B]"
+                          : "text-[#102638] hover:text-[#38834B]"
                       }`}
                     >
                       <ChevronDown
@@ -195,7 +215,7 @@ const Navbar = () => {
                         onKeyDown={(event) =>
                           handleDropdownKeyDown(event, childIdx)
                         }
-                        className="block px-5 py-2.5 text-[15px] font-semibold text-[#10243B] hover:bg-[#38834B]/10 hover:text-[#38834B] focus:bg-[#38834B]/10 focus:text-[#38834B] focus:outline-none transition-colors duration-150"
+                        className="block px-5 py-2.5 text-[15px] font-semibold text-[#102638] hover:bg-[#38834B]/10 hover:text-[#38834B] focus:bg-[#38834B]/10 focus:text-[#38834B] focus:outline-none transition-colors duration-150"
                       >
                         {child.name}
                       </Link>
@@ -215,7 +235,7 @@ const Navbar = () => {
                   `relative group py-2 text-[15px] font-semibold whitespace-nowrap transition-colors duration-200 ${
                     isActive
                       ? "text-[#38834B]"
-                      : "text-[#10243B] hover:text-[#38834B]"
+                      : "text-[#102638] hover:text-[#38834B]"
                   }`
                 }
               >
@@ -242,7 +262,7 @@ const Navbar = () => {
           aria-label={mobileMenu ? "Close menu" : "Open menu"}
           aria-expanded={mobileMenu}
           onClick={() => setMobileMenu((prev) => !prev)}
-          className="lg:hidden p-2 -mr-2 text-[#10243B] hover:text-[#38834B] transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#38834B]"
+          className="lg:hidden p-2 -mr-2 text-[#102638] hover:text-[#38834B] transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#38834B]"
         >
           {mobileMenu ? <X size={26} /> : <Menu size={26} />}
         </button>
@@ -278,7 +298,7 @@ const Navbar = () => {
                       `text-[15px] font-semibold transition-colors duration-200 ${
                         isActive
                           ? "text-[#38834B]"
-                          : "text-[#10243B] hover:text-[#38834B]"
+                          : "text-[#102638] hover:text-[#38834B]"
                       }`
                     }
                   >
@@ -291,7 +311,7 @@ const Navbar = () => {
                       aria-label={`Toggle ${item.name} submenu`}
                       aria-expanded={mobileAboutOpen}
                       onClick={() => setMobileAboutOpen((prev) => !prev)}
-                      className="p-1.5 text-[#10243B] hover:text-[#38834B] transition-colors duration-200"
+                      className="p-1.5 text-[#102638] hover:text-[#38834B] transition-colors duration-200"
                     >
                       <ChevronDown
                         size={18}
@@ -315,7 +335,7 @@ const Navbar = () => {
                           key={child.name}
                           to={child.path}
                           onClick={closeAllMenus}
-                          className="block py-2 px-3 text-[15px] font-semibold text-[#10243B] hover:bg-[#38834B]/10 hover:text-[#38834B] transition-colors duration-150"
+                          className="block py-2 px-3 text-[15px] font-semibold text-[#102638] hover:bg-[#38834B]/10 hover:text-[#38834B] transition-colors duration-150"
                         >
                           {child.name}
                         </Link>

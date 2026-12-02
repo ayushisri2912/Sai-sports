@@ -171,7 +171,7 @@ const AboutSection = () => {
   );
 
   return (
-    <div ref={sectionRef} className="overflow-hidden">
+    <div ref={sectionRef} className="overflow-x-clip">
 
       {/* ================================= */}
       {/* BRAND STRENGTHS SECTION */}
@@ -330,7 +330,7 @@ const AboutSection = () => {
 
       <section
         id="overview"
-        className="bg-light pt-10 pb-14 md:pt-12 md:pb-20 lg:pt-14 lg:pb-20"
+        className="relative z-[1] bg-light pt-10 pb-14 md:pt-12 md:pb-20 lg:pt-14 lg:pb-20"
       >
 
         <div className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-20">

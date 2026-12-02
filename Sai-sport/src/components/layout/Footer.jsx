@@ -5,6 +5,8 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 
+import { getLenis } from "../../hooks/useLenis";
+
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 const COMPANY_LINKS = [
@@ -101,6 +103,12 @@ const Footer = () => {
     const prefersReducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
+
+    const lenis = getLenis();
+    if (lenis) {
+      lenis.scrollTo(0, { immediate: prefersReducedMotion });
+      return;
+    }
 
     window.scrollTo({
       top: 0,
