@@ -118,7 +118,7 @@ const EsteemedClients = () => {
       aria-label="Our Esteemed Clients"
       className="relative overflow-hidden bg-white py-7 md:py-8"
     >
-      <div className="mx-auto max-w-[1440px] px-6 md:px-12 lg:px-20">
+      <div className="site-container">
         {/* Centered Header */}
         <div className="mb-4 text-center">
           <div className="mb-2 overflow-hidden">

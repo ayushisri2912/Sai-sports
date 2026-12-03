@@ -14,6 +14,7 @@ const WHY_CHOOSE_ITEMS = [
       "Carefully selected fabrics designed to deliver lasting comfort, durability, and superior performance.",
     image: "/images/fabric.webp",
     alt: "Premium textile fabric rolls and fabric textures",
+    imagePosition: "object-center",
   },
   {
     id: "02",
@@ -22,6 +23,7 @@ const WHY_CHOOSE_ITEMS = [
       "Modern manufacturing equipment and precision-driven production processes for consistent apparel quality.",
     image: "/images/manufacturing-equipment.webp",
     alt: "Advanced industrial sewing and garment manufacturing machinery",
+    imagePosition: "object-[center_48%]",
   },
   {
     id: "03",
@@ -30,6 +32,7 @@ const WHY_CHOOSE_ITEMS = [
       "Personalized apparel solutions through embroidery, screen printing, and sublimation to reflect every organization's unique identity.",
     image: "/images/customization.webp",
     alt: "Industrial embroidery machine working on a garment",
+    imagePosition: "object-center",
   },
   {
     id: "04",
@@ -38,6 +41,7 @@ const WHY_CHOOSE_ITEMS = [
       "Attention to every stitch, from fabric selection to finishing, to create reliable and professionally crafted apparel.",
     image: "/images/quality.webp",
     alt: "Garment quality inspection and finishing process",
+    imagePosition: "object-top",
   },
 ];
 
@@ -283,7 +287,7 @@ const WhyChooseUs = () => {
         <div className="-mt-28 -ml-10 h-32 w-32 rotate-45 border border-[#38834B]/20" />
       </div>
 
-      <div className="relative z-10 mx-auto w-full max-w-[1440px] px-6 md:px-12 lg:px-20">
+      <div className="site-container relative z-10">
         {/* Section Heading (First on Mobile & Left-Aligned on All Viewports) */}
         <div className="mb-5 flex flex-col gap-3 lg:mb-6 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
           <div>
@@ -326,7 +330,7 @@ const WhyChooseUs = () => {
 
             <div
               ref={imageFrameRef}
-              className="relative h-[220px] w-full overflow-hidden bg-[#14263E] sm:h-[250px] md:h-[280px] lg:h-[300px]"
+              className="relative h-[230px] w-full overflow-hidden bg-[#14263E] sm:h-[290px] md:h-[330px] lg:h-[360px]"
             >
               {WHY_CHOOSE_ITEMS.map((item, index) => {
                 const isActive = index === activeIndex;
@@ -354,7 +358,7 @@ const WhyChooseUs = () => {
                       alt={item.alt}
                       loading={index === 0 ? "eager" : "lazy"}
                       decoding="async"
-                      className="h-full w-full object-contain object-center will-change-transform"
+                      className={`h-full w-full object-cover ${item.imagePosition} will-change-transform`}
                     />
                   </div>
                 );
@@ -363,7 +367,7 @@ const WhyChooseUs = () => {
           </div>
 
           {/* Right Side: Interactive Accordion */}
-          <div className="lg:flex lg:min-h-[300px] lg:flex-col lg:justify-center">
+          <div className="lg:flex lg:min-h-[360px] lg:flex-col lg:justify-center">
             <div className="border-t border-white/15">
               {WHY_CHOOSE_ITEMS.map((item, index) => {
                 const isActive = index === activeIndex;

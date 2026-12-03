@@ -100,7 +100,7 @@ const Navbar = () => {
       style={isScrolled ? SCROLLED_NAV_STYLE : INITIAL_NAV_STYLE}
       className="fixed top-0 left-0 right-0 z-50 w-full transition-[background-color,backdrop-filter,-webkit-backdrop-filter] duration-400 ease-out motion-reduce:transition-none"
     >
-      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 h-[85px] flex items-center justify-between gap-6 bg-transparent">
+      <div className="w-full px-5 sm:px-8 lg:px-16 h-[85px] flex items-center justify-between gap-6 bg-transparent">
         {/* Left Brand Logo */}
         <Link
           to="/"
@@ -117,7 +117,7 @@ const Navbar = () => {
         {/* Right Desktop Navigation */}
         <nav
           aria-label="Main navigation"
-          className="hidden lg:flex items-center gap-7 xl:gap-8 h-full bg-transparent"
+          className="hidden lg:flex items-center gap-6 xl:gap-[42px] h-full bg-transparent"
         >
           {navigation.map((item) => {
             const hasDropdown = Boolean(item.children?.length);

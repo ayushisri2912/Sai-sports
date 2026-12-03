@@ -179,7 +179,7 @@ const AboutSection = () => {
 
       <section className="bg-white pt-14 pb-10 md:pt-20 md:pb-12 lg:pt-24 lg:pb-14">
 
-        <div className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-20">
+        <div className="site-container">
 
           {/* Section Header */}
 
@@ -333,7 +333,7 @@ const AboutSection = () => {
         className="relative z-[1] bg-light pt-10 pb-14 md:pt-12 md:pb-20 lg:pt-14 lg:pb-20"
       >
 
-        <div className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-20">
+        <div className="site-container">
 
           <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_1fr] gap-12 lg:gap-20 items-center">
 

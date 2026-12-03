@@ -282,8 +282,7 @@ const ProductCollection = () => {
       </div>
 
       <div
-        className="relative mx-auto max-w-[1440px]
-        px-5 sm:px-10 lg:h-[1240px] xl:h-[1300px]"
+        className="site-container relative lg:h-[1240px] xl:h-[1300px]"
       >
         {/* Top section label */}
         <div className="mb-8 flex items-center justify-center gap-3 whitespace-nowrap lg:mb-0 lg:absolute lg:top-8 lg:left-1/2 lg:-translate-x-1/2">

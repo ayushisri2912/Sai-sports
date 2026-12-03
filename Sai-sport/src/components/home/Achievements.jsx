@@ -204,7 +204,7 @@ const Achievements = () => {
       aria-label="Sai Sports Achievements"
       className="bg-[#E5EDE5] py-12 md:py-14 lg:py-[56px] overflow-x-clip"
     >
-      <div className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-20">
+      <div className="site-container">
         {/* Upper Two-Column Editorial Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-[0.95fr_1.25fr] gap-8 lg:gap-14 items-end">
           {/* Left: Oversized 22+ Years of Experience */}

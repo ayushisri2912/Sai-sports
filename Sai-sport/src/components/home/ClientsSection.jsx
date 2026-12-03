@@ -142,7 +142,7 @@ const ClientsSection = () => {
       aria-label="Happy Clients"
       className="bg-white py-12 md:py-14 lg:py-[56px] overflow-x-clip"
     >
-      <div className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-20">
+      <div className="site-container">
         {/* Section Header */}
         <div className="mb-8 md:mb-10">
           <div className="clients-eyebrow flex items-center gap-3 mb-4">

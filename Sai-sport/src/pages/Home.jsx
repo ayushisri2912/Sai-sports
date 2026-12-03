@@ -11,6 +11,7 @@ import ProductCollection from "../components/home/ProductCollection";
 import ProductIntro from "../components/home/ProductIntro";
 import WhyChooseUs from "../components/home/WhyChooseUs";
 import EsteemedClients from "../components/home/EsteemedClients";
+import ProjectCTA from "../components/home/ProjectCTA";
 
 const Home = () => {
   const homeRef = useRef(null);
@@ -37,6 +38,7 @@ const Home = () => {
           <ProductCollection />
           <WhyChooseUs />
           <EsteemedClients />
+          <ProjectCTA/>
           <Footer />
         </div>
       </main>
