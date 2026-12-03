@@ -203,7 +203,7 @@ const Navbar = () => {
                     }`}
                   >
                     {item.children.map((child, childIdx) => (
-                      <Link
+                      <NavLink
                         key={child.name}
                         ref={(el) => {
                           dropdownLinksRef.current[childIdx] = el;
@@ -215,10 +215,16 @@ const Navbar = () => {
                         onKeyDown={(event) =>
                           handleDropdownKeyDown(event, childIdx)
                         }
-                        className="block px-5 py-2.5 text-[15px] font-semibold text-[#102638] hover:bg-[#38834B]/10 hover:text-[#38834B] focus:bg-[#38834B]/10 focus:text-[#38834B] focus:outline-none transition-colors duration-150"
+                        className={({ isActive }) =>
+                          `block px-5 py-2.5 text-[15px] font-semibold focus:bg-[#38834B]/10 focus:text-[#38834B] focus:outline-none transition-colors duration-150 ${
+                            isActive
+                              ? "bg-[#38834B]/10 text-[#38834B]"
+                              : "text-[#102638] hover:bg-[#38834B]/10 hover:text-[#38834B]"
+                          }`
+                        }
                       >
                         {child.name}
-                      </Link>
+                      </NavLink>
                     ))}
                   </div>
                 </div>
@@ -331,14 +337,20 @@ const Navbar = () => {
                   >
                     <div className="pl-4 border-l-2 border-[#38834B] space-y-1">
                       {item.children.map((child) => (
-                        <Link
+                        <NavLink
                           key={child.name}
                           to={child.path}
                           onClick={closeAllMenus}
-                          className="block py-2 px-3 text-[15px] font-semibold text-[#102638] hover:bg-[#38834B]/10 hover:text-[#38834B] transition-colors duration-150"
+                          className={({ isActive }) =>
+                            `block py-2 px-3 text-[15px] font-semibold transition-colors duration-150 ${
+                              isActive
+                                ? "bg-[#38834B]/10 text-[#38834B]"
+                                : "text-[#102638] hover:bg-[#38834B]/10 hover:text-[#38834B]"
+                            }`
+                          }
                         >
                           {child.name}
-                        </Link>
+                        </NavLink>
                       ))}
                     </div>
                   </div>

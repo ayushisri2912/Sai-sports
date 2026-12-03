@@ -7,14 +7,10 @@ export const navigation = [
     name: "About Us",
     path: "/about",
     children: [
-      { name: "Company Overview", path: "/about#overview" },
-      { name: "Our Story", path: "/about#story" },
-      { name: "Mission & Vision", path: "/about#vision" },
+      { name: "Our Story", path: "/about/our-story" },
+      { name: "Director's Message", path: "/about/directors-message" },
+      { name: "Mission & Vision", path: "/about/mission-vision" },
     ],
-  },
-  {
-    name: "Overview",
-    path: "/overview",
   },
   {
     name: "Products",

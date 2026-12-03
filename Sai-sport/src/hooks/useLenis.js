@@ -16,6 +16,8 @@ export const getLenis = () => activeLenis;
  */
 export const useLenis = () => {
   useEffect(() => {
+    let isDestroyed = false;
+
     const lenis = new Lenis({
       duration: 1.15,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
@@ -27,11 +29,15 @@ export const useLenis = () => {
     activeLenis = lenis;
 
     const handleScroll = () => {
-      ScrollTrigger.update();
+      if (!isDestroyed) {
+        ScrollTrigger.update();
+      }
     };
 
     const handleTick = (time) => {
-      lenis.raf(time * 1000);
+      if (!isDestroyed) {
+        lenis.raf(time * 1000);
+      }
     };
 
     lenis.on("scroll", handleScroll);
@@ -39,6 +45,7 @@ export const useLenis = () => {
     gsap.ticker.lagSmoothing(0);
 
     return () => {
+      isDestroyed = true;
       gsap.ticker.remove(handleTick);
       lenis.off("scroll", handleScroll);
       lenis.destroy();

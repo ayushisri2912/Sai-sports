@@ -72,13 +72,14 @@ const WhyChooseUs = () => {
     return () => mediaQuery.removeEventListener("change", handleChange);
   }, []);
 
-  // Initial section entrance animations
+  // Scroll-triggered entrance animations
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
 
       mm.add("(prefers-reduced-motion: no-preference)", () => {
         const select = gsap.utils.selector(sectionRef);
+        const eyebrow = select(".why-eyebrow-reveal");
         const headingLines = select(".why-heading-reveal");
         const desc = select(".why-desc-reveal");
         const accordionRows = select(".why-accordion-item");
@@ -94,25 +95,24 @@ const WhyChooseUs = () => {
         });
 
         tl.from(
-          headingLines,
+          eyebrow,
           {
-            yPercent: 100,
-            duration: 0.78,
-            stagger: 0.12,
+            y: 14,
+            opacity: 0,
+            duration: 0.55,
             ease: "power3.out",
           },
           0
         );
 
         tl.from(
-          desc,
+          headingLines,
           {
-            y: 16,
-            opacity: 0,
-            duration: 0.65,
+            yPercent: 105,
+            duration: 0.8,
             ease: "power3.out",
           },
-          0.18
+          0.08
         );
 
         if (frame) {
@@ -124,33 +124,44 @@ const WhyChooseUs = () => {
               duration: 0.9,
               ease: "power3.inOut",
             },
-            0.12
+            0.14
           );
         }
 
         if (initialImg) {
           tl.fromTo(
             initialImg,
-            { scale: 1.06 },
+            { scale: 1.05 },
             {
               scale: 1,
               duration: 0.95,
               ease: "power3.inOut",
             },
-            0.12
+            0.14
           );
         }
 
         tl.from(
-          accordionRows,
+          desc,
           {
-            y: 22,
+            y: 16,
             opacity: 0,
             duration: 0.65,
-            stagger: 0.1,
             ease: "power3.out",
           },
           0.2
+        );
+
+        tl.from(
+          accordionRows,
+          {
+            y: 20,
+            opacity: 0,
+            duration: 0.65,
+            stagger: 0.09,
+            ease: "power3.out",
+          },
+          0.26
         );
       });
 
@@ -159,7 +170,7 @@ const WhyChooseUs = () => {
     { scope: sectionRef }
   );
 
-  // Cinematic masked image switch & smooth accordion panel height/opacity transition
+  // Smooth masked image switch & accordion height/opacity transitions
   useLayoutEffect(() => {
     if (!hasMountedRef.current) {
       hasMountedRef.current = true;
@@ -204,7 +215,7 @@ const WhyChooseUs = () => {
         { clipPath: "inset(0% 100% 0% 0%)" },
         {
           clipPath: "inset(0% 0% 0% 0%)",
-          duration: 0.8,
+          duration: 0.78,
           ease: "power3.inOut",
         },
         0
@@ -214,7 +225,7 @@ const WhyChooseUs = () => {
     if (incomingImg) {
       tl.fromTo(
         incomingImg,
-        { scale: 1.06 },
+        { scale: 1.05 },
         {
           scale: 1,
           duration: 0.85,
@@ -232,7 +243,7 @@ const WhyChooseUs = () => {
           {
             height: "auto",
             opacity: 1,
-            duration: 0.42,
+            duration: 0.4,
             ease: "power3.out",
           },
           0
@@ -243,7 +254,7 @@ const WhyChooseUs = () => {
           {
             height: 0,
             opacity: 0,
-            duration: 0.34,
+            duration: 0.32,
             ease: "power2.inOut",
           },
           0
@@ -266,71 +277,34 @@ const WhyChooseUs = () => {
     <section
       ref={sectionRef}
       aria-label="Why Choose Sai Sports"
-      className="relative isolate overflow-hidden bg-[#14263E] py-8 md:py-9"
+      className="w-full overflow-x-clip bg-white py-14 md:py-16 lg:py-20"
     >
-      {/* Oversized Low-Opacity Background Watermark */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 flex select-none items-center justify-center overflow-hidden"
-      >
-        <span className="font-heading whitespace-nowrap text-[110px] font-extrabold uppercase leading-none tracking-[0.12em] text-white/[0.025] sm:text-[150px] lg:text-[210px]">
-          QUALITY
-        </span>
-      </div>
-
-      {/* Subtle Interlocked Diamond Geometry Inspired by Sai Sports Logo */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-12 -top-12 hidden lg:block"
-      >
-        <div className="h-44 w-44 rotate-45 border border-white/[0.05]" />
-        <div className="-mt-28 -ml-10 h-32 w-32 rotate-45 border border-[#38834B]/20" />
-      </div>
-
-      <div className="site-container relative z-10">
-        {/* Section Heading (First on Mobile & Left-Aligned on All Viewports) */}
-        <div className="mb-5 flex flex-col gap-3 lg:mb-6 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
-          <div>
-            <div className="mb-2.5 overflow-hidden">
-              <div className="why-heading-reveal flex items-center gap-3 will-change-transform">
-                <span
-                  aria-hidden="true"
-                  className="h-[2px] w-10 bg-[#38834B]"
-                />
-                <span className="text-xs font-semibold uppercase tracking-[3px] text-[#5AC475]">
-                  WHY CHOOSE SAI SPORTS
-                </span>
-              </div>
-            </div>
-
-            <h2 className="font-heading text-[30px] font-extrabold leading-[1.08] tracking-[-0.025em] text-white sm:text-[36px] md:text-[40px] lg:text-[42px]">
-              <span className="block overflow-hidden pb-[0.06em] -mb-[0.06em]">
-                <span className="why-heading-reveal block will-change-transform">
-                  Excellence in Every Detail.
-                </span>
-              </span>
-            </h2>
+      <div className="site-container">
+        {/* Left-Aligned Section Header */}
+        <div className="mb-8 md:mb-10">
+          <div className="why-eyebrow-reveal mb-2.5 flex items-center gap-3 will-change-transform">
+            <span aria-hidden="true" className="h-[2px] w-10 bg-[#38834B]" />
+            <span className="text-xs font-semibold uppercase tracking-[3px] text-[#38834B]">
+              WHY CHOOSE SAI SPORTS
+            </span>
           </div>
 
-          <p className="why-desc-reveal max-w-[46ch] text-sm leading-relaxed text-[#C8D2DE] md:text-[15px]">
-            Combining quality materials, modern technology, and skilled
-            craftsmanship to create apparel that performs beyond expectations.
-          </p>
+          <h2 className="font-heading text-[32px] font-semibold leading-[1.1] tracking-[-0.025em] text-[#243B60] sm:text-[38px] md:text-[42px] lg:text-[46px]">
+            <span className="block overflow-hidden pb-[0.06em] -mb-[0.06em]">
+              <span className="why-heading-reveal block will-change-transform">
+                Excellence in Every Detail.
+              </span>
+            </span>
+          </h2>
         </div>
 
-        {/* Two-Column Editorial Showcase & Accordion */}
-        <div className="grid grid-cols-1 items-center gap-7 md:gap-8 lg:grid-cols-2 lg:gap-14">
-          {/* Left Side: Rectangular Manufacturing Image Showcase */}
-          <div className="relative flex items-stretch">
-            {/* Thin Green Accent Line Beside Image Frame */}
-            <div
-              aria-hidden="true"
-              className="mr-3 hidden w-[2px] shrink-0 bg-[#38834B] sm:block"
-            />
-
+        {/* Two-Column Editorial Layout (~48% / ~48%) */}
+        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[48%_48%] lg:justify-between lg:gap-0">
+          {/* Left Column: Large Editorial Image + Minimal Progress Indicator */}
+          <div>
             <div
               ref={imageFrameRef}
-              className="relative h-[230px] w-full overflow-hidden bg-[#14263E] sm:h-[290px] md:h-[330px] lg:h-[360px]"
+              className="relative h-[260px] w-full overflow-hidden bg-[#F5F7F6] sm:h-[320px] md:h-[360px] lg:h-[395px] xl:h-[410px]"
             >
               {WHY_CHOOSE_ITEMS.map((item, index) => {
                 const isActive = index === activeIndex;
@@ -339,7 +313,7 @@ const WhyChooseUs = () => {
                   ? "z-20 opacity-100"
                   : isPrev
                     ? "z-10 opacity-100"
-                    : "z-0 opacity-0 pointer-events-none";
+                    : "z-0 pointer-events-none opacity-0";
 
                 return (
                   <div
@@ -348,7 +322,7 @@ const WhyChooseUs = () => {
                       imageLayerRefs.current[index] = el;
                     }}
                     aria-hidden={!isActive}
-                    className={`absolute inset-0 overflow-hidden bg-[#14263E] ${zClass}`}
+                    className={`absolute inset-0 overflow-hidden bg-[#F5F7F6] ${zClass}`}
                   >
                     <img
                       ref={(el) => {
@@ -364,11 +338,55 @@ const WhyChooseUs = () => {
                 );
               })}
             </div>
+
+            {/* Minimal Image Progress Indicator */}
+            <div className="mt-4 flex items-center justify-between gap-4">
+              <div
+                role="tablist"
+                aria-label="Feature image indicator"
+                className="flex flex-1 items-center gap-2"
+              >
+                {WHY_CHOOSE_ITEMS.map((item, index) => {
+                  const isActive = index === activeIndex;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      aria-label={`Show ${item.title}`}
+                      onClick={() => handleSelectItem(index)}
+                      className="group flex-1 py-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#38834B]"
+                    >
+                      <span
+                        className={`block h-[2px] w-full transition-colors duration-300 ${
+                          isActive
+                            ? "bg-[#38834B]"
+                            : "bg-[#243B60]/15 group-hover:bg-[#243B60]/35"
+                        }`}
+                      />
+                    </button>
+                  );
+                })}
+              </div>
+
+              <p className="font-heading shrink-0 text-xs font-medium tracking-[0.18em] text-[#60656B] tabular-nums">
+                <span className="text-[#38834B]">
+                  {WHY_CHOOSE_ITEMS[activeIndex].id}
+                </span>{" "}
+                / 0{WHY_CHOOSE_ITEMS.length}
+              </p>
+            </div>
           </div>
 
-          {/* Right Side: Interactive Accordion */}
-          <div className="lg:flex lg:min-h-[360px] lg:flex-col lg:justify-center">
-            <div className="border-t border-white/15">
+          {/* Right Column: Description + Minimal Accordion */}
+          <div>
+            <p className="why-desc-reveal mb-6 max-w-[52ch] text-[15.5px] leading-[1.68] text-[#60656B] md:text-[16px]">
+              Combining quality materials, modern technology, and skilled
+              craftsmanship to create apparel that performs beyond expectations.
+            </p>
+
+            <div className="border-t border-[#E4E8E6]">
               {WHY_CHOOSE_ITEMS.map((item, index) => {
                 const isActive = index === activeIndex;
                 const buttonId = `why-accordion-btn-${item.id}`;
@@ -377,7 +395,7 @@ const WhyChooseUs = () => {
                 return (
                   <div
                     key={item.id}
-                    className="why-accordion-item border-b border-white/15"
+                    className="why-accordion-item border-b border-[#E4E8E6]"
                   >
                     <button
                       id={buttonId}
@@ -385,25 +403,25 @@ const WhyChooseUs = () => {
                       aria-expanded={isActive}
                       aria-controls={panelId}
                       onClick={() => handleSelectItem(index)}
-                      className="group flex w-full items-center justify-between gap-4 py-3.5 text-left transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#5AC475] md:py-4"
+                      className="group flex w-full items-center justify-between gap-4 py-4 text-left transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#38834B] md:py-4.5"
                     >
                       <div className="flex min-w-0 items-baseline gap-4 md:gap-5">
                         <span
-                          className={`font-heading text-lg font-extrabold tabular-nums transition-colors duration-300 md:text-xl ${
+                          className={`font-heading text-lg font-medium tabular-nums transition-colors duration-300 md:text-[21px] ${
                             isActive
-                              ? "text-[#5AC475]"
-                              : "text-white/40 group-hover:text-white/75"
+                              ? "text-[#38834B]"
+                              : "text-[#243B60]/35 group-hover:text-[#243B60]/70"
                           }`}
                         >
                           {item.id}
                         </span>
 
                         <h3
-                          className={`font-heading text-[17px] font-bold leading-snug transition-all duration-300 md:text-[19px] lg:text-[20px] ${
+                          className={`font-heading text-[18px] font-medium leading-snug transition-colors duration-300 md:text-[20px] ${
                             isActive
-                              ? "translate-x-1.5 text-[#5AC475]"
-                              : "text-white group-hover:translate-x-1 group-hover:text-white/90"
-                          } motion-reduce:transition-none motion-reduce:translate-x-0`}
+                              ? "text-[#38834B]"
+                              : "text-[#243B60] group-hover:text-[#38834B]"
+                          }`}
                         >
                           {item.title}
                         </h3>
@@ -413,12 +431,13 @@ const WhyChooseUs = () => {
                         aria-hidden="true"
                         className={`relative flex h-6 w-6 shrink-0 items-center justify-center transition-colors duration-300 ${
                           isActive
-                            ? "text-[#5AC475]"
-                            : "text-white/60 group-hover:text-white"
+                            ? "text-[#38834B]"
+                            : "text-[#243B60]/55 group-hover:text-[#243B60]"
                         }`}
                       >
                         <Plus
                           size={18}
+                          strokeWidth={1.75}
                           className={`absolute transition-all duration-300 motion-reduce:transition-none ${
                             isActive
                               ? "rotate-90 scale-75 opacity-0"
@@ -427,6 +446,7 @@ const WhyChooseUs = () => {
                         />
                         <Minus
                           size={18}
+                          strokeWidth={1.75}
                           className={`absolute transition-all duration-300 motion-reduce:transition-none ${
                             isActive
                               ? "rotate-0 scale-100 opacity-100"
@@ -445,7 +465,7 @@ const WhyChooseUs = () => {
                       }}
                       className="overflow-hidden"
                     >
-                      <p className="pb-4 pl-9 pr-8 text-sm leading-relaxed text-[#C8D2DE] md:pl-11 md:text-[15px]">
+                      <p className="pb-4 pl-9 pr-6 text-[15px] leading-[1.65] text-[#60656B] md:pl-11">
                         {item.description}
                       </p>
                     </div>
