@@ -12,6 +12,7 @@ import OurStory from "./pages/OurStory";
 import Director from "./pages/Director";
 import MissionVision from "./pages/MissionVision";
 import Product from "./pages/Product";
+import ProductDetails from "./pages/ProductDetails";
 import Contact from "./pages/Contact";
 import { getLenis, useLenis } from "./hooks/useLenis";
 
@@ -64,6 +65,7 @@ function App() {
         <Route path="/about/directors-message" element={<Director />} />
         <Route path="/about/mission-vision" element={<MissionVision />} />
         <Route path="/products" element={<Product />} />
+        <Route path="/products/:id" element={<ProductDetails />} />
         <Route path="/contact" element={<Contact />} />
       </Routes>
 

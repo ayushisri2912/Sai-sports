@@ -6,10 +6,30 @@ export const navigation = [
   {
     name: "About Us",
     path: "/about",
+    panelMeta: {
+      eyebrow: "GET TO KNOW US",
+      heading: "Built with Purpose.",
+      description: "Passion for sports. Commitment to excellence.",
+    },
     children: [
-      { name: "Our Story", path: "/about/our-story" },
-      { name: "Director's Message", path: "/about/directors-message" },
-      { name: "Mission & Vision", path: "/about/mission-vision" },
+      {
+        number: "01",
+        name: "Our Story",
+        description: "Our journey, craft, and heritage since 2003.",
+        path: "/about/our-story",
+      },
+      {
+        number: "02",
+        name: "Director's Message",
+        description: "Leadership vision from founder Mr. Alok Puri.",
+        path: "/about/directors-message",
+      },
+      {
+        number: "03",
+        name: "Mission & Vision",
+        description: "Our purpose, quality standards, and future.",
+        path: "/about/mission-vision",
+      },
     ],
   },
   {
