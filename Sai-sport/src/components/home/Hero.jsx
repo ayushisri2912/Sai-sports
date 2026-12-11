@@ -10,7 +10,7 @@ import { heroSlides } from "../../data/heroSlides";
 import "swiper/css";
 import "swiper/css/effect-fade";
 
-const AUTOPLAY_DELAY = 7000;
+const AUTOPLAY_DELAY = 6000;
 
 const Hero = () => {
   const swiperRef = useRef(null);
@@ -96,7 +96,7 @@ const Hero = () => {
           { scale: 1 },
           {
             scale: 1.06,
-            duration: 7.5,
+            duration: 6.5,
             ease: "none",
           }
         );
@@ -168,7 +168,7 @@ const Hero = () => {
     <section
       aria-roledescription="carousel"
       aria-label="Sai Sports India Featured Campaigns"
-      className="relative w-full overflow-hidden bg-[#111111] text-white"
+      className="relative mx-2 sm:mx-3 overflow-hidden rounded-[22px] bg-[#111111] text-white"
     >
       <Swiper
         modules={[Autoplay, EffectFade]}
@@ -203,7 +203,7 @@ const Hero = () => {
 
           return (
             <SwiperSlide key={slide.id}>
-              <div className="relative w-full h-[85svh] min-h-[560px] lg:h-[90vh] lg:min-h-[640px] max-h-[960px]">
+              <div className="relative w-full h-[calc(100svh-16px)] min-h-[580px] lg:min-h-[640px]">
                 {/* Full-Width Campaign Background Image */}
                 <img
                   src={slide.image.src}
@@ -220,27 +220,27 @@ const Hero = () => {
                 {/* Subtle Left-to-Right Dark Gradient Overlay */}
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 bg-linear-to-r from-[#08111D]/65 via-[#08111D]/28 to-transparent"
+                  className="absolute inset-0 bg-linear-to-r from-[#08111D]/80 via-[#08111D]/30 via-50% to-transparent"
                 />
                 <div
                   aria-hidden="true"
-                  className="absolute inset-x-0 bottom-0 h-36 bg-linear-to-t from-black/50 to-transparent"
+                  className="absolute inset-x-0 bottom-0 h-28 bg-linear-to-t from-black/30 to-transparent"
                 />
 
                 {/* Hero Content Overlay */}
-                <div className="relative z-10 h-full w-full px-[6%] pt-[85px] pb-24 md:pb-28 flex items-center">
-                  <div className="max-w-[880px]">
+                <div className="relative z-10 h-full w-full px-[5%] pt-[100px] pb-24 md:pb-28 flex items-center">
+                  <div className="w-full max-w-[620px] lg:max-w-[48%]">
                     {/* Category Label */}
                     <div className="overflow-hidden mb-5 md:mb-6">
-                      <div className="hero-category-reveal flex items-center gap-3.5">
-                        <span className="text-xs md:text-sm font-bold tracking-[0.22em] text-[#38834B] tabular-nums">
+                      <div className="hero-category-reveal inline-flex items-center gap-2.5 rounded-full border border-white/25 bg-white/15 px-4 py-2 backdrop-blur-sm">
+                        <span className="text-xs md:text-sm font-bold tracking-[0.22em] text-white tabular-nums">
                           {slide.number}
                         </span>
                         <span
                           aria-hidden="true"
-                          className="w-9 h-[2px] bg-[#38834B]"
+                          className="w-4 h-px bg-white/60"
                         />
-                        <span className="text-[11px] md:text-xs font-semibold tracking-[0.26em] uppercase text-white/90">
+                        <span className="text-[11px] md:text-xs font-semibold tracking-[0.12em] uppercase text-white/95 [text-shadow:0_1px_6px_rgba(0,0,0,0.4)]">
                           {slide.category}
                         </span>
                       </div>
@@ -249,7 +249,8 @@ const Hero = () => {
                     {/* Oversized Character-Animated Heading */}
                     <h1
                       aria-label={fullHeading}
-                      className="font-heading font-extrabold uppercase text-white text-[40px] sm:text-[56px] md:text-[68px] lg:text-[78px] xl:text-[86px] leading-[0.98] tracking-[-0.025em]"
+                      style={{ fontFamily: '"Barlow Condensed", "Arial Narrow", sans-serif' }}
+                      className="font-extrabold uppercase text-white text-[clamp(2.6rem,5.5vw,5.5rem)] leading-[0.96] tracking-[-0.015em] [text-shadow:0_2px_12px_rgba(0,0,0,0.35)]"
                     >
                       {slide.headingLines.map((line, lineIdx) => {
                         const words = line.split(" ");
@@ -287,7 +288,7 @@ const Hero = () => {
 
                     {/* Campaign Description */}
                     <div className="overflow-hidden mt-5 md:mt-6">
-                      <p className="hero-desc-reveal text-white/85 text-sm sm:text-base md:text-lg leading-relaxed max-w-[46ch]">
+                      <p className="hero-desc-reveal text-white/95 text-sm sm:text-base md:text-lg leading-relaxed max-w-[46ch] [text-shadow:0_1px_8px_rgba(0,0,0,0.4)]">
                         {slide.description}
                       </p>
                     </div>
@@ -296,7 +297,7 @@ const Hero = () => {
                     <div className="overflow-hidden mt-7 md:mt-9">
                       <Link
                         to={slide.link}
-                        className="hero-cta-reveal group inline-flex items-center gap-4 bg-[#38834B] text-white px-7 py-4 text-xs sm:text-[13px] font-bold tracking-[0.18em] uppercase hover:bg-[#243B60] transition-colors duration-300"
+                        className="hero-cta-reveal group inline-flex items-center gap-4 rounded-full bg-[#38834B] text-white px-7 py-3.5 text-xs sm:text-[13px] font-bold tracking-[0.08em] uppercase hover:bg-[#243B60] transition-colors duration-300"
                       >
                         <span>{slide.ctaText}</span>
                         <ArrowUpRight
@@ -314,14 +315,14 @@ const Hero = () => {
       </Swiper>
 
       {/* Bottom Slider Navigation */}
-      <div className="pointer-events-none absolute bottom-6 md:bottom-9 left-0 right-0 z-20 px-[6%] flex items-center justify-between gap-6">
+      <div className="pointer-events-none absolute bottom-6 md:bottom-9 left-0 right-0 z-20 px-[5%] flex items-center justify-between gap-3">
         {/* Bottom-Left: Slide Numbers & Animated Progress Indicators */}
         <div
           className="pointer-events-auto flex items-center gap-3 sm:gap-5"
           role="tablist"
           aria-label="Campaign slides"
         >
-          <span className="text-sm sm:text-base font-bold text-[#38834B] tabular-nums">
+          <span className="text-sm sm:text-base font-bold text-white tabular-nums">
             {String(activeIndex + 1).padStart(2, "0")}
           </span>
 
@@ -338,7 +339,7 @@ const Hero = () => {
                   onClick={() => swiperRef.current?.slideToLoop(index)}
                   className="py-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#38834B]"
                 >
-                  <span className="relative block h-[2px] w-8 sm:w-14 md:w-16 bg-white/30 overflow-hidden">
+                  <span className="relative block h-[2px] w-5 sm:w-12 md:w-16 bg-white/30 overflow-hidden">
                     <span
                       ref={(el) => {
                         progressRefs.current[index] = el;
@@ -370,7 +371,7 @@ const Hero = () => {
             type="button"
             aria-label="Previous slide"
             onClick={() => swiperRef.current?.slidePrev()}
-            className="w-10 h-10 md:w-11 md:h-11 border border-white/35 bg-black/20 backdrop-blur-xs flex items-center justify-center text-white hover:bg-[#38834B] hover:border-[#38834B] transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#38834B]"
+            className="w-10 h-10 md:w-11 md:h-11 rounded-full border border-white/35 bg-black/20 backdrop-blur-xs flex items-center justify-center text-white hover:bg-[#38834B] hover:border-[#38834B] transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#38834B]"
           >
             <ArrowLeft size={18} />
           </button>
@@ -379,7 +380,7 @@ const Hero = () => {
             type="button"
             aria-label="Next slide"
             onClick={() => swiperRef.current?.slideNext()}
-            className="w-10 h-10 md:w-11 md:h-11 border border-white/35 bg-black/20 backdrop-blur-xs flex items-center justify-center text-white hover:bg-[#38834B] hover:border-[#38834B] transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#38834B]"
+            className="w-10 h-10 md:w-11 md:h-11 rounded-full border border-white/35 bg-black/20 backdrop-blur-xs flex items-center justify-center text-white hover:bg-[#38834B] hover:border-[#38834B] transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#38834B]"
           >
             <ArrowRight size={18} />
           </button>

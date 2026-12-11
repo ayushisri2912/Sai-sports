@@ -28,10 +28,10 @@ const PRODUCT_LINKS = [
 ];
 
 const NAV_LINK_CLASS =
-  "inline-block py-0.5 text-[14.5px] leading-[1.45] text-[#B7C3CF] transition-all duration-250 hover:translate-x-1 hover:text-[#70B88A] focus:outline-none focus-visible:text-[#70B88A] motion-reduce:transition-none motion-reduce:hover:translate-x-0";
+  "inline-block py-0.5 text-[16px] leading-[1.45] text-[#CCD5DF] transition-all duration-250 hover:translate-x-1 hover:text-[#70B88A] focus:outline-none focus-visible:text-[#70B88A] motion-reduce:transition-none motion-reduce:hover:translate-x-0";
 
 const COLUMN_HEADING_CLASS =
-  "font-heading mb-3.5 text-[15.5px] font-semibold tracking-[0.01em] text-white";
+  "font-heading mb-3.5 text-[18px] font-semibold tracking-[0.01em] text-white";
 
 const SOCIAL_ITEMS = [
   {
@@ -138,12 +138,12 @@ const Footer = () => {
   return (
     <footer
       ref={footerRef}
-      className="w-full overflow-hidden bg-[#142438] text-[#B7C3CF]"
+      className="w-full overflow-hidden bg-[#142438] text-[#CCD5DF]"
     >
       <div className="site-container pt-7 pb-7 lg:pt-8 lg:pb-8">
         {/* Compact Top Introductory Band */}
         <div className="footer-top flex items-center justify-between gap-4 border-b border-[#354558] pb-5">
-          <p className="font-heading text-[20px] font-semibold leading-[1.25] tracking-[-0.02em] sm:text-[22px] lg:text-[24px]">
+          <p className="font-heading text-[24px] font-semibold leading-[1.2] tracking-[-0.02em] sm:text-[28px] lg:text-[32px]">
             <span className="block text-white">Built for Performance.</span>
             <span className="block text-[#70B88A]">Made for Everyone.</span>
           </p>
@@ -167,7 +167,7 @@ const Footer = () => {
         </div>
 
         {/* Four-Column Main Footer */}
-        <div className="grid grid-cols-1 items-start gap-y-7 pt-6 sm:grid-cols-2 sm:gap-x-8 sm:gap-y-7 lg:grid-cols-[1.3fr_0.85fr_0.95fr_1.3fr] lg:gap-x-8">
+        <div className="grid grid-cols-1 items-start gap-y-7 pt-6 sm:grid-cols-2 sm:gap-x-8 sm:gap-y-7 lg:grid-cols-[1.15fr_0.8fr_1fr_1.45fr] lg:gap-x-8">
           {/* Column 1 — Brand */}
           <div className="footer-col">
             <Link
@@ -176,7 +176,7 @@ const Footer = () => {
               className="inline-block focus:outline-none focus-visible:ring-2 focus-visible:ring-[#70B88A]"
             >
               {/* Cropped frame trims transparent padding and renders light-compatible logo on dark navy */}
-              <span className="relative block aspect-[1652/436] w-[165px] overflow-hidden sm:w-[175px]">
+              <span className="relative block aspect-[1652/436] w-[180px] overflow-hidden sm:w-[210px]">
                 <img
                   src="/images/logo/logo.png"
                   alt="Sai Sports India"
@@ -185,7 +185,7 @@ const Footer = () => {
               </span>
             </Link>
 
-            <p className="mt-3 max-w-[30ch] text-[14px] leading-[1.6] text-[#B7C3CF]">
+            <p className="mt-3 max-w-[30ch] text-[16px] leading-[1.6] text-[#CCD5DF]">
               Crafting quality sportswear and customized uniforms since 2003.
             </p>
 
@@ -196,7 +196,7 @@ const Footer = () => {
                   href={social.href}
                   onClick={(event) => event.preventDefault()}
                   aria-label={social.name}
-                  className="group relative flex h-9 w-9 items-center justify-center overflow-hidden rounded-full border border-[#354558] text-[#B7C3CF] transition-colors duration-300 hover:border-[#38834B] hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#70B88A] motion-reduce:transition-none"
+                  className="group relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-full border border-[#354558] text-[#CCD5DF] transition-colors duration-300 hover:border-[#38834B] hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#70B88A] motion-reduce:transition-none"
                 >
                   <span
                     aria-hidden="true"
@@ -218,7 +218,7 @@ const Footer = () => {
               />
             </h3>
 
-            <ul className="flex flex-col gap-1.5">
+            <ul className="flex flex-col gap-1">
               {QUICK_LINKS.map((item) => (
                 <li key={item.name}>
                   <Link to={item.path} className={NAV_LINK_CLASS}>
@@ -239,7 +239,7 @@ const Footer = () => {
               />
             </h3>
 
-            <ul className="flex flex-col gap-1.5">
+            <ul className="flex flex-col gap-1">
               {PRODUCT_LINKS.map((item) => (
                 <li key={item.name}>
                   <Link to={item.path} className={NAV_LINK_CLASS}>
@@ -260,10 +260,10 @@ const Footer = () => {
               />
             </h3>
 
-            <ul className="flex flex-col gap-2.5 text-[14.5px] leading-[1.55] text-[#B7C3CF]">
+            <ul className="flex flex-col gap-2.5 text-[16px] leading-[1.55] text-[#CCD5DF]">
               <li className="flex items-start gap-2.5">
                 <Phone
-                  size={16}
+                  size={18}
                   strokeWidth={1.75}
                   aria-hidden="true"
                   className="mt-1 shrink-0 text-[#70B88A]"
@@ -275,14 +275,14 @@ const Footer = () => {
 
               <li className="flex items-start gap-2.5">
                 <Mail
-                  size={16}
+                  size={18}
                   strokeWidth={1.75}
                   aria-hidden="true"
                   className="mt-1 shrink-0 text-[#70B88A]"
                 />
                 <a
                   href="mailto:puri.saisports@gmail.com"
-                  className={`${NAV_LINK_CLASS} break-all sm:break-normal`}
+                  className={`${NAV_LINK_CLASS} [overflow-wrap:anywhere]`}
                 >
                   puri.saisports@gmail.com
                 </a>
@@ -290,7 +290,7 @@ const Footer = () => {
 
               <li className="flex items-start gap-2.5">
                 <MapPin
-                  size={16}
+                  size={18}
                   strokeWidth={1.75}
                   aria-hidden="true"
                   className="mt-1 shrink-0 text-[#70B88A]"
@@ -302,7 +302,7 @@ const Footer = () => {
               </li>
             </ul>
 
-            <div className="mt-3 flex flex-wrap items-center gap-5 pl-[26px]">
+            <div className="mt-3 flex flex-wrap items-center gap-5 pl-7">
               <Link to="/contact" className={NAV_LINK_CLASS}>
                 Contact Us
               </Link>
@@ -320,14 +320,14 @@ const Footer = () => {
       </div>
 
       {/* Darker Navy Bottom Copyright Bar */}
-      <div className="w-full border-t border-[#354558]/70 bg-[#0D1929] text-[#B7C3CF]">
-        <div className="site-container flex min-h-[52px] flex-wrap items-center justify-between gap-3 py-2.5 text-[13.5px]">
+      <div className="w-full border-t border-[#354558]/70 bg-[#0D1929] text-[#CCD5DF]">
+        <div className="site-container flex min-h-[52px] flex-wrap items-center justify-between gap-3 py-2.5 text-[14px]">
           <p>Copyright &copy; {currentYear} Sai Sports India.</p>
 
           <div className="flex flex-wrap items-center gap-4 sm:gap-6">
             <Link
               to="/admin-login"
-              className="text-[#B7C3CF] transition-colors duration-250 hover:text-[#70B88A] focus:outline-none focus-visible:text-[#70B88A]"
+              className="text-[#CCD5DF] transition-colors duration-250 hover:text-[#70B88A] focus:outline-none focus-visible:text-[#70B88A]"
             >
               Admin Login
             </Link>

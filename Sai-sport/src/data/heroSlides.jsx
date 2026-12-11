@@ -8,7 +8,7 @@ export const heroSlides = [
     ctaText: "EXPLORE SPORTSWEAR",
     link: "/products?category=sportswear",
     image: {
-      src: "/images/hero/sportswear-campaign.webp",
+      src: "/images/pexels-omar-ramadan-1739260-30726627.jpg",
       alt: "Athlete sprinting in navy and green Sai Sports India performance tracksuit",
       width: 1376,
       height: 768,
@@ -24,7 +24,7 @@ export const heroSlides = [
     ctaText: "DISCOVER OUR CRAFT",
     link: "/about",
     image: {
-      src: "/images/hero/manufacturing-campaign.webp",
+      src: "/images/swing-maching.jpg",
       alt: "Skilled garment makers stitching navy and green athletic wear in Sai Sports India facility",
       width: 1376,
       height: 768,
@@ -40,7 +40,7 @@ export const heroSlides = [
     ctaText: "EXPLORE UNIFORMS",
     link: "/products",
     image: {
-      src: "/images/hero/uniforms-campaign.webp",
+      src: "/images/pexels-omar-ramadan-1739260-27394504.jpg",
       alt: "Athletes standing together in matching navy and green custom team uniforms",
       width: 1376,
       height: 768,

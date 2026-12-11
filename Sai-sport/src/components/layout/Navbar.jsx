@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useId, useRef, useState } from "react";
-import { Link, NavLink } from "react-router-dom";
+import { Link, NavLink, useLocation } from "react-router-dom";
 import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
 
 import { navigation } from "../../data/navigation";
@@ -23,6 +23,8 @@ const MOBILE_DRAWER_GLASS_STYLE = {
 };
 
 const Navbar = () => {
+  const { pathname } = useLocation();
+  const isHome = pathname === "/";
   const [isScrolled, setIsScrolled] = useState(() =>
     typeof window !== "undefined" ? window.scrollY > 30 : false
   );
@@ -156,9 +158,9 @@ const Navbar = () => {
   return (
     <header
       style={isScrolled ? SCROLLED_NAV_STYLE : INITIAL_NAV_STYLE}
-      className="fixed top-0 left-0 right-0 z-50 w-full transition-[background-color,backdrop-filter,-webkit-backdrop-filter] duration-400 ease-out motion-reduce:transition-none"
+      className={`fixed z-50 transition-[background-color,backdrop-filter,-webkit-backdrop-filter] duration-400 ease-out motion-reduce:transition-none ${isHome ? "top-3 sm:top-5 left-3 right-3 sm:left-6 sm:right-6 rounded-2xl shadow-lg shadow-black/5" : "top-0 left-0 right-0 w-full"}`}
     >
-      <div className="w-full px-5 sm:px-8 lg:px-16 h-[85px] flex items-center justify-between gap-6 bg-transparent">
+      <div className={`w-full px-5 sm:px-8 flex items-center justify-between gap-6 bg-transparent ${isHome ? "h-[64px] lg:h-[72px]" : "h-[85px] lg:px-16"}`}>
         {/* Left Brand Logo */}
         <Link
           to="/"
@@ -175,7 +177,7 @@ const Navbar = () => {
         {/* Right Desktop Navigation */}
         <nav
           aria-label="Main navigation"
-          className="hidden lg:flex items-center gap-6 xl:gap-[42px] h-full bg-transparent"
+          className="hidden lg:flex items-center gap-5 xl:gap-9 h-full bg-transparent"
         >
           {navigation.map((item) => {
             const hasDropdown = Boolean(item.children?.length);
@@ -459,15 +461,15 @@ const Navbar = () => {
         ref={mobileDrawerRef}
         aria-hidden={!mobileMenu}
         style={MOBILE_DRAWER_GLASS_STYLE}
-        className={`lg:hidden overflow-hidden transition-[max-height,opacity,visibility] duration-300 ease-out motion-reduce:transition-none ${
+        className={`lg:hidden rounded-b-2xl overflow-hidden transition-[max-height,opacity,visibility] duration-300 ease-out motion-reduce:transition-none ${
           mobileMenu
-            ? "visible max-h-[calc(100svh-85px)] opacity-100"
+            ? "visible max-h-[calc(100svh-110px)] opacity-100"
             : "invisible max-h-0 opacity-0 pointer-events-none"
         }`}
       >
         <nav
           aria-label="Mobile navigation"
-          className="px-5 sm:px-8 py-4 max-h-[calc(100svh-85px)] overflow-y-auto overflow-x-hidden"
+          className="px-5 sm:px-8 py-4 max-h-[calc(100svh-110px)] overflow-y-auto overflow-x-hidden"
         >
           {navigation.map((item) => {
             const hasDropdown = Boolean(item.children?.length);

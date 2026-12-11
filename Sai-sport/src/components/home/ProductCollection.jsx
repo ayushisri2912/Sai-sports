@@ -95,26 +95,29 @@ const ProductCollection = () => {
 
   useGSAP(
     () => {
-      const mm = gsap.matchMedia();
+      const section = sectionRef.current;
+      if (!section) return;
+
+      const mm = gsap.matchMedia(section);
 
       mm.add("(prefers-reduced-motion: no-preference)", () => {
         const items = gsap.utils.toArray(
           ".collection-product",
-          sectionRef.current
+          section
         );
-        const eyebrow = sectionRef.current?.querySelector(".collection-eyebrow");
+        const eyebrow = section.querySelector(".collection-eyebrow");
         const headingLines = gsap.utils.toArray(
           ".collection-heading-line",
-          sectionRef.current
+          section
         );
         const fadeItems = gsap.utils.toArray(
           ".collection-fade-up",
-          sectionRef.current
+          section
         );
 
         const contentTl = gsap.timeline({
           scrollTrigger: {
-            trigger: ".collection-content",
+            trigger: section.querySelector(".collection-content"),
             start: "top 85%",
             once: true,
           },
@@ -160,21 +163,22 @@ const ProductCollection = () => {
           );
         }
 
-        gsap.set(items, { y: 60, opacity: 0 });
-
-        ScrollTrigger.batch(items, {
-          start: "top 90%",
-          once: true,
-          onEnter: (batch) => {
-            gsap.to(batch, {
+        items.forEach((item) => {
+          gsap.fromTo(
+            item,
+            { y: 60, opacity: 0 },
+            {
               y: 0,
               opacity: 1,
               duration: 0.9,
-              stagger: 0.12,
               ease: "power3.out",
-              overwrite: "auto",
-            });
-          },
+              scrollTrigger: {
+                trigger: item,
+                start: "top 90%",
+                once: true,
+              },
+            }
+          );
         });
       });
 
@@ -184,7 +188,7 @@ const ProductCollection = () => {
         () => {
           const parallaxNodes = gsap.utils.toArray(
             ".collection-parallax",
-            sectionRef.current
+            section
           );
 
           parallaxNodes.forEach((node, index) => {
@@ -198,7 +202,7 @@ const ProductCollection = () => {
                 y: halfShift,
                 ease: "none",
                 scrollTrigger: {
-                  trigger: sectionRef.current,
+                  trigger: section,
                   start: "top bottom",
                   end: "bottom top",
                   scrub: 1.5,
@@ -214,7 +218,7 @@ const ProductCollection = () => {
               y: -36,
               ease: "none",
               scrollTrigger: {
-                trigger: sectionRef.current,
+                trigger: section,
                 start: "top bottom",
                 end: "bottom top",
                 scrub: 1.5,
@@ -229,7 +233,7 @@ const ProductCollection = () => {
               y: 36,
               ease: "none",
               scrollTrigger: {
-                trigger: sectionRef.current,
+                trigger: section,
                 start: "top bottom",
                 end: "bottom top",
                 scrub: 1.5,
